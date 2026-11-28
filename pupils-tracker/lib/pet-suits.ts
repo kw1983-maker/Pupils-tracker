@@ -1,0 +1,79 @@
+// Super suits: each species has ONE suit, bought once with the same marks the
+// Superpower shop spends (see lib/pet-powers.ts for the economy).
+//
+// A suit changes how the pet looks (public/pets/suits/<species>.png), unlocks
+// one suit power, and has a short voiced suit-up clip
+// (public/pets/suits/<species>-suitup.mp4) that plays when it is bought.
+//
+// Purchases ride the ordinary PetPurchase records: buying a suit stores a
+// purchase whose powerId is suitPurchaseId(species). That keeps the balance,
+// refunds and cloud sync exactly as they are for powers. Those ids are never
+// PET_POWERS ids, so PK (which filters to PET_POWERS) cannot count a suit as
+// extra strength — the suit is a look, not damage.
+
+export interface PetSuit {
+  species: string;
+  /** "Thunder Suit" */
+  name: string;
+  /** What the pet is wearing. */
+  blurb: string;
+  /** Marks it costs. */
+  cost: number;
+  /** The PetPower (lib/pet-powers.ts) the suit unlocks. */
+  powerId: string;
+  /** What the pet says in its suit-up clip, shown as the caption. */
+  suitUpLine: string;
+}
+
+export const PET_SUITS: Record<string, PetSuit> = {
+  dragon: {
+    species: "dragon",
+    name: "Thunder Suit",
+    blurb: "Winged gold helmet, flame armour, a hero cape and rocket boots.",
+    cost: 30,
+    powerId: "sky-glide",
+    suitUpLine: "Super suit… ON! Rocket boots, cape, helmet! I'm Super Dragon!",
+  },
+};
+
+export const suitFor = (species?: string): PetSuit | undefined =>
+  species ? PET_SUITS[species] : undefined;
+
+const SUIT_PREFIX = "suit-";
+
+/** The PetPurchase.powerId recorded when a species' suit is bought. */
+export const suitPurchaseId = (species: string): string => `${SUIT_PREFIX}${species}`;
+
+/** True for purchase ids that are suits rather than shop powers. */
+export const isSuitPurchase = (id: string): boolean => id.startsWith(SUIT_PREFIX);
+
+/** Whether this pupil owns the suit for a species. Suits stay with the species. */
+export function ownsSuit(purchaseIds: string[], species?: string): boolean {
+  const suit = suitFor(species);
+  return !!suit && purchaseIds.includes(suitPurchaseId(suit.species));
+}
+
+/**
+ * Whether the pet is wearing its suit right now: owned, not taken off, and
+ * never on an egg (there is nobody in there to wear it yet).
+ */
+export function wearsSuit(args: {
+  purchaseIds: string[];
+  species?: string;
+  stageId: string;
+  suitOn?: boolean;
+}): boolean {
+  if (args.stageId === "egg" || args.suitOn === false) return false;
+  return ownsSuit(args.purchaseIds, args.species);
+}
+
+// Bump when a suit picture or clip is replaced.
+export const PET_SUIT_VERSION = "1";
+
+export function suitSpriteSrc(species: string): string {
+  return `/pets/suits/${species}.png?v=${PET_SUIT_VERSION}`;
+}
+
+export function suitClipSrc(species: string): string {
+  return `/pets/suits/${species}-suitup.mp4?v=${PET_SUIT_VERSION}`;
+}

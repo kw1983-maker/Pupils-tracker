@@ -15,6 +15,7 @@ import {
   Lock,
   RotateCcw,
   Settings,
+  Shield,
   Sparkles,
   Sun,
   Star,
@@ -32,6 +33,14 @@ import {
   type PowerMotion,
 } from "@/lib/pet-powers";
 import { Pupil } from "@/lib/types";
+import {
+  ownsSuit,
+  suitFor,
+  suitPurchaseId,
+  wearsSuit,
+} from "@/lib/pet-suits";
+import { SuitUpClip } from "@/components/ui/SuitUpClip";
+import { SuitWorkshop } from "@/components/ui/SuitWorkshop";
 import {
   PET_SPECIES,
   levelFromExp,
@@ -252,6 +261,7 @@ function InteractivePet({
   label,
   asleep,
   flash,
+  suited = false,
 }: {
   species?: string;
   stageId: string;
@@ -266,6 +276,8 @@ function InteractivePet({
   asleep?: boolean;
   /** Colour of the one-shot wash when a superpower fires. */
   flash?: string | null;
+  /** Wearing its super suit. */
+  suited?: boolean;
 }) {
   return (
     <button
@@ -282,6 +294,7 @@ function InteractivePet({
         px={px}
         motion={motion}
         priority
+        suited={suited}
       />
       {fx.map((f) => (
         <span
@@ -360,6 +373,7 @@ export function Pets() {
     getPupilBalance,
     getPupilPowers,
     buyPetPower,
+    setPupilPetSuitOn,
   } = useTracker();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pkOpen, setPkOpen] = useState(false);
@@ -371,6 +385,15 @@ export function Pets() {
   const [showAllBoard, setShowAllBoard] = useState(false);
 
   const selected = pupils.find((p) => p.id === selectedId) ?? null;
+
+  // Whether a pupil's pet is wearing its suit right now, for every sprite on the tab.
+  const suitOf = (p: Pupil, stageId: string) =>
+    wearsSuit({
+      purchaseIds: getPupilPowers(p.id),
+      species: p.pet?.species,
+      stageId,
+      suitOn: p.pet?.suitOn,
+    });
 
   const toggleSound = () => {
     const next = !muted;
@@ -530,6 +553,7 @@ export function Pets() {
                           stageId={stage.id}
                           px={72}
                           motion={spriteMotion}
+                          suited={hasPet && suitOf(p, stage.id)}
                           floatDelay={(i % 7) * 0.35}
                           floatDur={2.8 + (i % 5) * 0.25}
                         />
@@ -616,6 +640,7 @@ export function Pets() {
                       stageId={stage.id}
                       px={first ? 88 : 64}
                       motion="idle"
+                      suited={suitOf(pupil, stage.id)}
                       floatDelay={i * 0.4}
                     />
                     <span className="line-clamp-1 font-display text-base font-bold text-paper-800">
@@ -656,6 +681,7 @@ export function Pets() {
                         stageId={stage.id}
                         px={32}
                         motion="idle"
+                        suited={suitOf(pupil, stage.id)}
                         floatDelay={(i % 5) * 0.4}
                         floatDur={3 + (i % 3) * 0.3}
                       />
@@ -713,6 +739,7 @@ export function Pets() {
           onBuyPower={(powerId, cost) =>
             buyPetPower(selected.id, powerId, cost)
           }
+          onSetSuitOn={(on) => setPupilPetSuitOn(selected.id, on)}
           onRename={(name) => setPupilPetName(selected.id, name)}
           onReset={() => clearPupilPet(selected.id)}
         />
@@ -850,7 +877,7 @@ const CARE_BUTTONS: ReadonlyArray<{
   { action: "dance", label: "Dance", Icon: Music },
 ];
 
-type DetailTab = "play" | "shop" | "settings";
+type DetailTab = "play" | "shop" | "suit" | "settings";
 
 /** "2026-09-20" → "20 Sep", read at noon so no timezone slips it a day. */
 function shortDate(iso: string): string {
@@ -871,6 +898,7 @@ function PetDetailModal({
   balance,
   ownedPowers,
   onBuyPower,
+  onSetSuitOn,
   onRename,
   onReset,
 }: {
@@ -886,6 +914,7 @@ function PetDetailModal({
   balance: number;
   ownedPowers: string[];
   onBuyPower: (powerId: string, cost: number) => boolean;
+  onSetSuitOn: (on: boolean) => void;
   onRename: (name: string) => void;
   onReset: () => void;
 }) {
@@ -904,6 +933,23 @@ function PetDetailModal({
     const power = sig ? powerById(sig.powerId) : undefined;
     return sig && power ? { power, label: sig.label, emoji: sig.emoji } : null;
   })();
+  // Super suit: owned, worn, and the power it unlocks. Taking the suit off
+  // also puts its power away.
+  const suit = suitFor(species);
+  const suitOwned = ownsSuit(ownedPowers, species);
+  const suitOn = pupil.pet?.suitOn !== false;
+  const suitWorn = wearsSuit({
+    purchaseIds: ownedPowers,
+    species,
+    stageId: stage.id,
+    suitOn: pupil.pet?.suitOn,
+  });
+  const suitPower = suit && suitWorn ? powerById(suit.powerId) : undefined;
+  const suitPowers = suitPower ? [suitPower] : [];
+  // The voiced suit-up clip, shown full-screen right after buying.
+  const [suitUpOpen, setSuitUpOpen] = useState(false);
+  // Shop powers only — suit tiers are purchases too, but not buttons of their own.
+  const shopOwned = ownedPowers.filter((id) => powerById(id));
 
   // Play first: that is what the modal is opened for in front of a class. The
   // admin (rename, change species, reset) sits a tab away so a stray tap in the
@@ -1047,6 +1093,26 @@ function PetDetailModal({
     playPower(power);
   };
 
+  // Buying the suit is the same purchase under a suit id. It puts the suit on
+  // (a pupil who just paid wants to see it) and plays the voiced suit-up clip.
+  const handleBuySuit = () => {
+    if (!species || !suit || suitOwned) return;
+    if (!onBuyPower(suitPurchaseId(species), suit.cost)) return;
+    if (!suitOn) onSetSuitOn(true);
+    stopPetSpeak();
+    stopSceneAmbience();
+    setSuitUpOpen(true);
+  };
+
+  // After the clip: confetti, then the new power fires on the spot.
+  const finishSuitUp = () => {
+    setSuitUpOpen(false);
+    if (species) playSceneAmbience(sceneAmbientSrc(pupil.pet?.scene, species));
+    celebrate({ intensity: "big" });
+    const power = suit ? powerById(suit.powerId) : undefined;
+    if (power) playPower(power, suit!.name);
+  };
+
   // Changing species is as permanent as a reset — the old pet is gone — so it
   // asks the same way a reset does.
   const handleChangeSpecies = async (next: string) => {
@@ -1110,6 +1176,7 @@ function PetDetailModal({
                 asleep={asleep}
                 flash={flash}
                 fx={fx}
+                suited={suitWorn}
                 onTap={handleTap}
                 label={`Pat ${petName}`}
               />
@@ -1178,6 +1245,7 @@ function PetDetailModal({
                   label: `Shop · ${balance}`,
                   icon: <Star className="h-3.5 w-3.5" />,
                 },
+                { id: "suit", label: "Suit", icon: <Shield className="h-3.5 w-3.5" /> },
                 { id: "settings", label: "Settings", icon: <Settings className="h-3.5 w-3.5" /> },
               ]}
             />
@@ -1209,7 +1277,7 @@ function PetDetailModal({
                 <p className="text-center text-xs text-paper-500">{mood.tip}</p>
               </div>
 
-              {(signatureMove || ownedPowers.length > 0) && (
+              {(signatureMove || suitPowers.length > 0 || shopOwned.length > 0) && (
                 <div className="space-y-2 border-t border-paper-100 pt-3">
                   <p className="text-2xs font-bold uppercase tracking-wider text-paper-400">
                     Superpowers
@@ -1238,7 +1306,26 @@ function PetDetailModal({
                         </span>
                       </button>
                     )}
-                    {ownedPowers.map((id) => {
+                    {suitPowers.map((power) => (
+                      <button
+                        key={power.id}
+                        type="button"
+                        onClick={() => playPower(power)}
+                        title={`${power.label} — from the ${suit?.name ?? "super suit"}`}
+                        className="pet-care-btn flex flex-col items-center gap-1 rounded-md border-2 border-warning bg-warning-bg px-2 py-2.5 text-paper-700 outline-none hover:brightness-95 focus-visible:shadow-ring"
+                      >
+                        <span aria-hidden className="text-xl leading-none">
+                          {power.emoji}
+                        </span>
+                        <span className="text-xs font-bold leading-tight">
+                          {power.label}
+                        </span>
+                        <span className="text-2xs font-bold uppercase tracking-wide text-warning-ink">
+                          Suit
+                        </span>
+                      </button>
+                    ))}
+                    {shopOwned.map((id) => {
                       const power = powerById(id);
                       if (!power) return null;
                       return (
@@ -1336,6 +1423,24 @@ function PetDetailModal({
             </div>
           )}
 
+          {tab === "suit" && (
+            <SuitWorkshop
+              suit={suit}
+              speciesLabel={speciesById(species!).label}
+              isEgg={stage.id === "egg"}
+              owned={suitOwned}
+              wearing={suitOn}
+              balance={balance}
+              onBuy={handleBuySuit}
+              onReplay={() => {
+                stopPetSpeak();
+                stopSceneAmbience();
+                setSuitUpOpen(true);
+              }}
+              onToggleWear={() => onSetSuitOn(!suitOn)}
+            />
+          )}
+
           {tab === "settings" && (
             <div className="space-y-5">
               <div>
@@ -1426,6 +1531,10 @@ function PetDetailModal({
             stageId="baby"
           />
         </div>
+      )}
+
+      {suitUpOpen && suit && (
+        <SuitUpClip suit={suit} petName={petName} onDone={finishSuitUp} />
       )}
 
       {quizFor && (

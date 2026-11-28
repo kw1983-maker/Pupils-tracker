@@ -435,6 +435,8 @@ interface TrackerContextValue {
   markPetStageSeen: (pupilId: string, stageId: string) => void;
   // Choose the backdrop a pupil's pet stands in front of.
   setPupilPetScene: (pupilId: string, sceneId: string) => void;
+  // Put the pet's super suit on or take it off (lib/pet-suits.ts).
+  setPupilPetSuitOn: (pupilId: string, on: boolean) => void;
   clearPupilPet: (pupilId: string) => void;
 
   // behavior watch list (monitor)
@@ -1301,6 +1303,15 @@ export function TrackerProvider({ children }: { children: ReactNode }) {
       ),
     }));
 
+  // Wear or take off the super suit. Ignored until the pupil has a pet.
+  const setPupilPetSuitOn = (pupilId: string, on: boolean) =>
+    updateCur((d) => ({
+      ...d,
+      pupils: d.pupils.map((p) =>
+        p.id === pupilId && p.pet ? { ...p, pet: { ...p.pet, suitOn: on } } : p
+      ),
+    }));
+
   // Rename a pupil's pet. Ignored until the pupil has chosen a species.
   const setPupilPetName = (pupilId: string, name: string) =>
     updateCur((d) => ({
@@ -2026,6 +2037,7 @@ export function TrackerProvider({ children }: { children: ReactNode }) {
     setPupilPetName,
     markPetStageSeen,
     setPupilPetScene,
+    setPupilPetSuitOn,
     clearPupilPet,
     getPupilExp,
     getPupilBalance,

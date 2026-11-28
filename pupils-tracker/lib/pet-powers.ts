@@ -44,6 +44,17 @@ export interface PetPower {
    * not extra damage, and cannot unbalance PK.
    */
   exclusive?: string;
+  /**
+   * Set on a super-suit power (lib/pet-suits.ts): it is unlocked by buying the
+   * species' suit, not by being the species. Suit powers are exclusive too, so
+   * they stay out of the shop.
+   */
+  suit?: true;
+  /**
+   * Particle art to borrow from another power (public/pets/effects/<id>.png),
+   * for powers that have no sprite of their own.
+   */
+  effect?: string;
   /** Shown in the shop. */
   blurb: string;
   /** Said in the speech bubble when the power is used (text only). */
@@ -175,6 +186,22 @@ export const PET_POWERS: PetPower[] = [
     glyphs: ["🔷", "💥", "✨"],
     sfx: "a sci-fi laser beam firing, sharp electric zap with a rising whine, short, clean, no music",
   },
+  // ---- Dragon super suit: Thunder Suit (lib/pet-suits.ts) ----
+  {
+    id: "sky-glide",
+    exclusive: "dragon",
+    suit: true,
+    effect: "flight",
+    motion: "soar",
+    tint: "rgba(191, 219, 254, 0.95)",
+    label: "Sky Glide",
+    emoji: "🪽",
+    cost: 0,
+    blurb: "Rocket boots on! Swoops right across the sky.",
+    shout: "Sky glide!",
+    glyphs: ["☁️", "💨", "🔥"],
+    sfx: "a rocket-boot whoosh swooping past and back, jet flame hiss, heroic, short, clean, no music",
+  },
 ];
 
 /** The powers a pupil can actually spend marks on — the shop's whole catalog. */
@@ -196,7 +223,8 @@ export const PET_EFFECT_VERSION = "1";
  * this art replaces, but it still covers a missing or failed image.
  */
 export function effectSrc(powerId: string): string {
-  return `/pets/effects/${powerId}.png?v=${PET_EFFECT_VERSION}`;
+  const id = powerById(powerId)?.effect ?? powerId;
+  return `/pets/effects/${id}.png?v=${PET_EFFECT_VERSION}`;
 }
 
 export function powerSoundSrc(powerId: string): string {

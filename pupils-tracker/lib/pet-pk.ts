@@ -73,6 +73,7 @@
 
 import { elementBonus as elementBonusFor, elementOf, type PetElement } from "./pet-elements";
 import { PET_POWERS, powerById, type PetPower } from "./pet-powers";
+import { wearsSuit } from "./pet-suits";
 import { levelFromExp } from "./pets";
 
 export const PK_ROUNDS = 3;
@@ -151,6 +152,11 @@ export interface PkFighter {
   level: number;
   /** Power ids this pet owns from the shop. */
   powers: string[];
+  /**
+   * Wears its super suit into the duel (lib/pet-suits.ts). Changes the picture
+   * only: nothing in the damage maths reads it.
+   */
+  suited?: boolean;
 }
 
 export interface PkMove {
@@ -1088,6 +1094,8 @@ export function toFighter(args: {
   stageId: string;
   exp: number;
   powers: string[];
+  /** PetState.suitOn — false when the pupil has taken the suit off. */
+  suitOn?: boolean;
 }): PkFighter {
   return {
     pupilId: args.pupilId,
@@ -1099,5 +1107,11 @@ export function toFighter(args: {
     // Deduplicate so a glitchy double-purchase can't make the arsenal look
     // like one power on repeat.
     powers: [...new Set(args.powers.filter((id) => PET_POWERS.some((p) => p.id === id)))],
+    suited: wearsSuit({
+      purchaseIds: args.powers,
+      species: args.species,
+      stageId: args.stageId,
+      suitOn: args.suitOn,
+    }),
   };
 }

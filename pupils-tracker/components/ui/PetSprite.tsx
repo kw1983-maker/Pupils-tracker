@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from "react";
 import { petEmoji, spriteFor } from "@/lib/pets";
+import { suitSpriteSrc } from "@/lib/pet-suits";
 
 export type PetMotion = "idle" | "egg" | "hero" | "none";
 
@@ -29,6 +30,7 @@ export function PetSprite({
   floatDelay = 0,
   floatDur,
   priority = false,
+  suited = false,
 }: {
   species?: string;
   stageId: string;
@@ -46,9 +48,19 @@ export function PetSprite({
    * on school wifi.
    */
   priority?: boolean;
+  /**
+   * Wearing its super suit (lib/pet-suits.ts wearsSuit). The suited picture
+   * replaces the stage sprite; if it fails to load, the plain sprite shows
+   * instead, so a missing suit file never blanks the pet.
+   */
+  suited?: boolean;
 }) {
   const [broken, setBroken] = useState(false);
+  const [suitBroken, setSuitBroken] = useState<string | null>(null);
   const showEmoji = !species || broken;
+  const suitCandidate =
+    species && suited ? suitSpriteSrc(species) : null;
+  const suitSrc = suitCandidate && suitCandidate !== suitBroken ? suitCandidate : null;
   const wrapStyle = {
     "--float-delay": `${floatDelay}s`,
     ...(floatDur != null ? { "--float-dur": `${floatDur}s` } : {}),
@@ -66,8 +78,8 @@ export function PetSprite({
     // Sprite is a fixed-size static public asset — next/image adds no value here.
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={spriteFor(species!, stageId)}
-      onError={() => setBroken(true)}
+      src={suitSrc ?? spriteFor(species!, stageId)}
+      onError={() => (suitSrc ? setSuitBroken(suitSrc) : setBroken(true))}
       alt=""
       aria-hidden="true"
       width={px}

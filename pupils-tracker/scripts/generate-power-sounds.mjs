@@ -65,7 +65,8 @@ async function loadEnvLocal() {
 async function readPowers() {
   const src = await readFile(POWERS_TS, "utf8");
   const powers = [];
-  const re = /id:\s*"([a-z]+)"[\s\S]*?sfx:\s*"([^"]+)"/g;
+  // Ids may be hyphenated (suit powers like "sky-glide").
+  const re = /id:\s*"([a-z][a-z-]*)"[\s\S]*?sfx:\s*"([^"]+)"/g;
   let m;
   while ((m = re.exec(src))) powers.push({ id: m[1], sfx: m[2] });
   return powers;

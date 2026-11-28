@@ -4,6 +4,7 @@
 
 import { spriteFor } from "@/lib/pets";
 import { effectSrc } from "@/lib/pet-powers";
+import { suitSpriteSrc } from "@/lib/pet-suits";
 import type { PkFighter, PkResult } from "@/lib/pet-pk";
 import {
   type FightCast,
@@ -24,7 +25,10 @@ export function castFromMove(
   const tint = power?.tint ?? (side === "left" ? CAT_AURA : DRA_AURA);
   return {
     name: f.name,
-    spriteSrc: spriteFor(f.species || "cat", f.stageId || "adult"),
+    spriteSrc:
+      f.species && f.suited
+        ? suitSpriteSrc(f.species)
+        : spriteFor(f.species || "cat", f.stageId || "adult"),
     aura: tint,
     starColor: side === "left" ? STAR_CAT : STAR_DRA,
     projectileSrc: power ? effectSrc(power.id) : undefined,

@@ -50,6 +50,7 @@ import { pickPowerUp } from "@/lib/pet-fight/powerups";
 import { duelAudio } from "@/lib/pet-fight/pk-audio";
 import type { FightSpeechLine } from "@/lib/pet-fight/poses";
 import { PetSprite } from "@/components/ui/PetSprite";
+import { wearsSuit } from "@/lib/pet-suits";
 import { Button } from "@/components/ui/Button";
 import { Overlay } from "@/components/ui/Modal";
 import { PetFightPlayer } from "@/components/ui/pet-fight/PetFightPlayer";
@@ -134,6 +135,7 @@ function fighterFor(
     stageId: stageForLevel(levelFromExp(exp).level).id,
     exp,
     powers: powersFor(p.id),
+    suitOn: p.pet?.suitOn,
   });
 }
 
@@ -785,6 +787,12 @@ function SlotPreview({
               species={pupil.pet?.species}
               stageId={stageForLevel(level).id}
               px={60}
+              suited={wearsSuit({
+                purchaseIds: powersFor(pupil.id),
+                species: pupil.pet?.species,
+                stageId: stageForLevel(level).id,
+                suitOn: pupil.pet?.suitOn,
+              })}
             />
           </span>
         ) : (
