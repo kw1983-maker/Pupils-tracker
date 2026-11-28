@@ -76,7 +76,7 @@ export function wearsSuit(args: {
 }
 
 // Bump when a suit picture or clip is replaced.
-export const PET_SUIT_VERSION = "1";
+export const PET_SUIT_VERSION = "2";
 
 export function suitSpriteSrc(species: string): string {
   return `/pets/suits/${species}.png?v=${PET_SUIT_VERSION}`;
