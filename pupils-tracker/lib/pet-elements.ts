@@ -56,6 +56,9 @@ export const ELEMENT_OF: Record<string, PetElement> = {
   whirlwind: "storm",
   sparkle: "storm",
   rainbow: "storm",
+  // Dragon super suit (lib/pet-suits.ts). Suit powers never reach a duel's
+  // arsenal, but every power still has an element so the catalog stays whole.
+  "sky-glide": "frost",
 };
 
 /** The element a power belongs to, or null for a plain tackle. */

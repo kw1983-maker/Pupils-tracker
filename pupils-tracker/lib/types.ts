@@ -40,6 +40,10 @@ export interface PetState {
   // Chosen per pupil, like the species and name; pets without one fall back to
   // DEFAULT_SCENE, so a teacher only sets the ones they care about.
   scene?: string;
+  // Whether the pet is wearing its super suit (lib/pet-suits.ts). Owned tiers
+  // are PetPurchase records; this only lets a pupil take the suit off. Missing
+  // means on, so a freshly bought suit shows straight away.
+  suitOn?: boolean;
 }
 
 export interface Assignment {

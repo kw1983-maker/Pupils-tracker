@@ -1331,6 +1331,20 @@ body {
 .pet-react-stage.is-power-sparkle .pet-sprite-motion {
   animation: petPowerSparkle 0.9s cubic-bezier(0.34, 1.5, 0.5, 1);
 }
+/* Super-suit powers (lib/pet-suits.ts) move the whole pet, not just sparks. */
+.pet-react-stage.is-power-sky-glide .pet-sprite-motion {
+  animation: petSuitSkyGlide 1.3s cubic-bezier(0.45, 0, 0.55, 1);
+}
+/* Swoops off to one side and back over the top, banking as it turns. */
+@keyframes petSuitSkyGlide {
+  0% { transform: translate(0, 0) rotate(0); }
+  15% { transform: translate(-20px, -30px) rotate(-10deg); }
+  40% { transform: translate(110px, -70px) rotate(14deg) scaleX(1); }
+  50% { transform: translate(120px, -64px) rotate(0) scaleX(-1); }
+  75% { transform: translate(-90px, -50px) rotate(-12deg) scaleX(-1); }
+  85% { transform: translate(-40px, -20px) rotate(0) scaleX(1); }
+  100% { transform: translate(0, 0) rotate(0); }
+}
 /* Power particles fly outward on their own vector instead of drifting up. */
 .pet-fx.is-burst {
   top: 42%;
