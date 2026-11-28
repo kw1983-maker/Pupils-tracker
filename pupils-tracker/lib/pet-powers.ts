@@ -202,6 +202,22 @@ export const PET_POWERS: PetPower[] = [
     glyphs: ["☁️", "💨", "🔥"],
     sfx: "a rocket-boot whoosh swooping past and back, jet flame hiss, heroic, short, clean, no music",
   },
+  // ---- Fox super suit: Shadow Ninja Suit ----
+  {
+    id: "shadow-dash",
+    exclusive: "fox",
+    suit: true,
+    effect: "whirlwind",
+    motion: "jagged",
+    tint: "rgba(129, 140, 248, 0.95)",
+    label: "Shadow Dash",
+    emoji: "🥷",
+    cost: 0,
+    blurb: "Zips side to side so fast it leaves a blur.",
+    shout: "Shadow dash!",
+    glyphs: ["💨", "⭐", "✨"],
+    sfx: "a super fast ninja dash, quick swooshing whooshes left and right with a tiny shing, short, clean, no music",
+  },
 ];
 
 /** The powers a pupil can actually spend marks on — the shop's whole catalog. */

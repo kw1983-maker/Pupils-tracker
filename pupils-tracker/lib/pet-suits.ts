@@ -34,6 +34,14 @@ export const PET_SUITS: Record<string, PetSuit> = {
     powerId: "sky-glide",
     suitUpLine: "Super suit… ON! Rocket boots, cape, helmet! I'm Super Dragon!",
   },
+  fox: {
+    species: "fox",
+    name: "Shadow Ninja Suit",
+    blurb: "A navy ninja hood and suit, a red scarf and a gold star belt.",
+    cost: 30,
+    powerId: "shadow-dash",
+    suitUpLine: "Ninja suit… ON! Quick as a shadow! I'm Super Fox!",
+  },
 };
 
 export const suitFor = (species?: string): PetSuit | undefined =>
