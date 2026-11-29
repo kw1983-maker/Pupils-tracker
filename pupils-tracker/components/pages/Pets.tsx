@@ -9,10 +9,13 @@ import {
   Hand,
   Heart,
   House,
+  Maximize,
   Megaphone,
   Moon,
   Music,
+  Pause,
   PawPrint,
+  Play,
   Lock,
   RotateCcw,
   Settings,
@@ -1453,20 +1456,7 @@ function PetDetailModal({
               <p className="text-2xs font-bold uppercase tracking-wider text-paper-400">
                 House tour
               </p>
-              {/* A plain .mp4 with its own controls (play, fullscreen). It does
-                  not autoplay: the pet may be mid-line when the tab opens. */}
-              <video
-                key={houseTour.id}
-                src={houseTour.path}
-                controls
-                playsInline
-                preload="metadata"
-                onPlay={() => {
-                  stopPetSpeak();
-                  stopSceneAmbience();
-                }}
-                className="block w-full rounded-card border border-paper-100 bg-paper-900"
-              />
+              <HouseTourVideo key={houseTour.id} src={houseTour.path} title={houseTour.title} />
               <p className="text-xs text-paper-500">{houseTour.blurb}</p>
             </div>
           )}
@@ -1576,6 +1566,63 @@ function PetDetailModal({
         />
       )}
     </Modal>
+  );
+}
+
+/**
+ * A pet's house tour clip with its buttons *below* the picture. The captions
+ * are burned into the bottom of the .mp4, and in this narrow window the
+ * browser's own control bar sat right on top of them, so the video gets no
+ * native controls. It does not autoplay: the pet may be mid-line when the tab
+ * opens; pressing play silences the pet and the scene ambience instead.
+ */
+function HouseTourVideo({ src, title }: { src: string; title: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) {
+      if (v.ended) v.currentTime = 0;
+      void v.play();
+    } else v.pause();
+  };
+
+  return (
+    <div className="space-y-2">
+      <video
+        ref={ref}
+        src={src}
+        playsInline
+        preload="metadata"
+        aria-label={`${title} — house tour`}
+        onClick={toggle}
+        onPlay={() => {
+          stopPetSpeak();
+          stopSceneAmbience();
+          setPlaying(true);
+        }}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+        className="block w-full cursor-pointer rounded-card border border-paper-100 bg-paper-900"
+      />
+      <div className="flex items-center justify-center gap-2">
+        <Button type="button" size="sm" onClick={toggle}>
+          {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+          {playing ? "Pause" : "Play"}
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          onClick={() => void ref.current?.requestFullscreen()}
+        >
+          <Maximize className="h-3.5 w-3.5" />
+          Full screen
+        </Button>
+      </div>
+    </div>
   );
 }
 
