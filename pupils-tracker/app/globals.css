@@ -1398,6 +1398,21 @@ body {
   92% { transform: translate(0, 0) rotate(-350deg) scale(1.05); }
   100% { transform: translate(0, 0) rotate(-360deg) scale(1); }
 }
+.pet-react-stage.is-power-carrot-hop .pet-sprite-motion {
+  animation: petSuitCarrotHop 1.3s linear;
+}
+/* Three quick springy hops, each one higher, squashing on every landing. */
+@keyframes petSuitCarrotHop {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+  5% { transform: translateY(0) scale(1.1, 0.88); animation-timing-function: ease-out; }
+  15% { transform: translateY(-45px) scale(0.95, 1.05); animation-timing-function: ease-in; }
+  26% { transform: translateY(0) scale(1.1, 0.88); animation-timing-function: ease-out; }
+  40% { transform: translateY(-70px) rotate(-6deg) scale(0.95, 1.05); animation-timing-function: ease-in; }
+  54% { transform: translateY(0) scale(1.12, 0.86); animation-timing-function: ease-out; }
+  74% { transform: translateY(-105px) rotate(6deg) scale(0.95, 1.05); animation-timing-function: ease-in; }
+  92% { transform: translateY(0) scale(1.1, 0.9); animation-timing-function: ease-out; }
+  100% { transform: translateY(0) scale(1, 1); }
+}
 /* Power particles fly outward on their own vector instead of drifting up. */
 .pet-fx.is-burst {
   top: 42%;
