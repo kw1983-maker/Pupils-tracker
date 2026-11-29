@@ -42,6 +42,14 @@ export const PET_SUITS: Record<string, PetSuit> = {
     powerId: "shadow-dash",
     suitUpLine: "Ninja suit… ON! Quick as a shadow! I'm Super Fox!",
   },
+  cat: {
+    species: "cat",
+    name: "Space Explorer Suit",
+    blurb: "A white-and-purple space suit, a glass bubble helmet, a star badge and a jetpack.",
+    cost: 30,
+    powerId: "moon-bounce",
+    suitUpLine: "Space suit… ON! Helmet, jetpack, blast off! I'm Super Cat!",
+  },
 };
 
 export const suitFor = (species?: string): PetSuit | undefined =>
@@ -76,7 +84,7 @@ export function wearsSuit(args: {
 }
 
 // Bump when a suit picture or clip is replaced.
-export const PET_SUIT_VERSION = "2";
+export const PET_SUIT_VERSION = "3";
 
 export function suitSpriteSrc(species: string): string {
   return `/pets/suits/${species}.png?v=${PET_SUIT_VERSION}`;

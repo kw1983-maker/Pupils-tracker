@@ -60,6 +60,7 @@ export const ELEMENT_OF: Record<string, PetElement> = {
   // arsenal, but every power still has an element so the catalog stays whole.
   "sky-glide": "frost",
   "shadow-dash": "storm",
+  "moon-bounce": "frost",
 };
 
 /** The element a power belongs to, or null for a plain tackle. */
