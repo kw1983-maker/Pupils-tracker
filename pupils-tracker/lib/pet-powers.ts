@@ -234,6 +234,22 @@ export const PET_POWERS: PetPower[] = [
     glyphs: ["🌙", "⭐", "✨"],
     sfx: "a playful low-gravity moon bounce, soft springy boings with a gentle jetpack puff and twinkling stars, short, clean, no music",
   },
+  // ---- Owl super suit: Night Knight Suit ----
+  {
+    id: "moonbeam-swoop",
+    exclusive: "owl",
+    suit: true,
+    effect: "flight",
+    motion: "arc",
+    tint: "rgba(147, 197, 253, 0.95)",
+    label: "Moonbeam Swoop",
+    emoji: "🌕",
+    cost: 0,
+    blurb: "Cape out! Swoops round in a big silver moonbeam loop.",
+    shout: "Moonbeam swoop!",
+    glyphs: ["🌙", "🛡️", "✨"],
+    sfx: "a heroic owl swooping through the night air, a soft whoosh of wings and a cape flap with a bright magical shimmer, short, clean, no music",
+  },
 ];
 
 /** The powers a pupil can actually spend marks on — the shop's whole catalog. */
