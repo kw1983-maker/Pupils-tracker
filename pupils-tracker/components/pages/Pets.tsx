@@ -8,6 +8,7 @@ import {
   Film,
   Hand,
   Heart,
+  House,
   Megaphone,
   Moon,
   Music,
@@ -81,6 +82,7 @@ import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { SPECIES_SIGNATURE } from "@/lib/pet-pk";
 import { PetBattleModal } from "@/components/ui/PetBattle";
 import { PetStoriesPlayer } from "@/components/ui/PetStoriesPlayer";
+import { houseTourFor } from "@/lib/pet-stories";
 import { PowerEffect } from "@/components/ui/PowerEffect";
 import { SpeciesUnlockModal } from "@/components/ui/SpeciesUnlockModal";
 
@@ -877,7 +879,7 @@ const CARE_BUTTONS: ReadonlyArray<{
   { action: "dance", label: "Dance", Icon: Music },
 ];
 
-type DetailTab = "play" | "shop" | "suit" | "settings";
+type DetailTab = "play" | "shop" | "suit" | "house" | "settings";
 
 /** "2026-09-20" → "20 Sep", read at noon so no timezone slips it a day. */
 function shortDate(iso: string): string {
@@ -950,6 +952,8 @@ function PetDetailModal({
   const [suitUpOpen, setSuitUpOpen] = useState(false);
   // Shop powers only — suit tiers are purchases too, but not buttons of their own.
   const shopOwned = ownedPowers.filter((id) => powerById(id));
+  // This species' own house tour clip (lib/pet-stories.ts), on the House tab.
+  const houseTour = houseTourFor(species);
 
   // Play first: that is what the modal is opened for in front of a class. The
   // admin (rename, change species, reset) sits a tab away so a stray tap in the
@@ -1246,6 +1250,9 @@ function PetDetailModal({
                   icon: <Star className="h-3.5 w-3.5" />,
                 },
                 { id: "suit", label: "Suit", icon: <Shield className="h-3.5 w-3.5" /> },
+                ...(houseTour
+                  ? [{ id: "house" as const, label: "House", icon: <House className="h-3.5 w-3.5" /> }]
+                  : []),
                 { id: "settings", label: "Settings", icon: <Settings className="h-3.5 w-3.5" /> },
               ]}
             />
@@ -1439,6 +1446,29 @@ function PetDetailModal({
               }}
               onToggleWear={() => onSetSuitOn(!suitOn)}
             />
+          )}
+
+          {tab === "house" && houseTour && (
+            <div className="space-y-2">
+              <p className="text-2xs font-bold uppercase tracking-wider text-paper-400">
+                House tour
+              </p>
+              {/* A plain .mp4 with its own controls (play, fullscreen). It does
+                  not autoplay: the pet may be mid-line when the tab opens. */}
+              <video
+                key={houseTour.id}
+                src={houseTour.path}
+                controls
+                playsInline
+                preload="metadata"
+                onPlay={() => {
+                  stopPetSpeak();
+                  stopSceneAmbience();
+                }}
+                className="block w-full rounded-card border border-paper-100 bg-paper-900"
+              />
+              <p className="text-xs text-paper-500">{houseTour.blurb}</p>
+            </div>
           )}
 
           {tab === "settings" && (
