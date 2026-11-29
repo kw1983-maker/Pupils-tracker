@@ -1372,6 +1372,19 @@ body {
   88% { transform: translateY(0) scale(1.06, 0.94); animation-timing-function: ease-out; }
   100% { transform: translateY(0) scale(1, 1); }
 }
+.pet-react-stage.is-power-moonbeam-swoop .pet-sprite-motion {
+  animation: petSuitMoonbeamSwoop 1.4s cubic-bezier(0.45, 0, 0.55, 1);
+}
+/* One big loop: dips, swoops up and round over the top, lands with a bow. */
+@keyframes petSuitMoonbeamSwoop {
+  0% { transform: translate(0, 0) rotate(0); }
+  15% { transform: translate(-50px, 20px) rotate(-12deg); }
+  40% { transform: translate(-80px, -90px) rotate(-30deg); }
+  60% { transform: translate(0, -140px) rotate(0); }
+  80% { transform: translate(80px, -70px) rotate(25deg); }
+  92% { transform: translate(15px, 6px) rotate(4deg) scale(1.05, 0.95); }
+  100% { transform: translate(0, 0) rotate(0) scale(1); }
+}
 /* Power particles fly outward on their own vector instead of drifting up. */
 .pet-fx.is-burst {
   top: 42%;
