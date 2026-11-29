@@ -230,3 +230,12 @@ export const PET_STORIES: PetStory[] = [
     kind: "tour",
   },
 ];
+
+/**
+ * A species' own house tour. The tours are shown on that pet's House tab (the
+ * pet detail window), not in the Pet stories player.
+ */
+export function houseTourFor(species?: string): PetStory | undefined {
+  if (!species) return undefined;
+  return PET_STORIES.find((s) => s.kind === "tour" && s.cover.species === species);
+}
