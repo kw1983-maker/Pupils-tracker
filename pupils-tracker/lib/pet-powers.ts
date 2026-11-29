@@ -250,6 +250,22 @@ export const PET_POWERS: PetPower[] = [
     glyphs: ["🌙", "🛡️", "✨"],
     sfx: "a heroic owl swooping through the night air, a soft whoosh of wings and a cape flap with a bright magical shimmer, short, clean, no music",
   },
+  // ---- Penguin super suit: Ice Racer Suit ----
+  {
+    id: "ice-slide",
+    exclusive: "penguin",
+    suit: true,
+    effect: "frost",
+    motion: "arc",
+    tint: "rgba(165, 243, 252, 0.95)",
+    label: "Ice Slide",
+    emoji: "⛸️",
+    cost: 0,
+    blurb: "Skates on! Zooms across the ice on its belly and spins to a stop.",
+    shout: "Ice slide!",
+    glyphs: ["❄️", "💨", "✨"],
+    sfx: "a fast penguin belly slide across ice, a smooth skating swoosh with crunchy ice spray and a sparkly twirl at the end, short, clean, no music",
+  },
 ];
 
 /** The powers a pupil can actually spend marks on — the shop's whole catalog. */

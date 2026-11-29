@@ -62,6 +62,7 @@ export const ELEMENT_OF: Record<string, PetElement> = {
   "shadow-dash": "storm",
   "moon-bounce": "frost",
   "moonbeam-swoop": "storm",
+  "ice-slide": "frost",
 };
 
 /** The element a power belongs to, or null for a plain tackle. */
