@@ -1385,6 +1385,19 @@ body {
   92% { transform: translate(15px, 6px) rotate(4deg) scale(1.05, 0.95); }
   100% { transform: translate(0, 0) rotate(0) scale(1); }
 }
+.pet-react-stage.is-power-ice-slide .pet-sprite-motion {
+  animation: petSuitIceSlide 1.4s cubic-bezier(0.3, 0, 0.4, 1);
+}
+/* Tips forward onto its belly, zooms across and back, then spins up to stand. */
+@keyframes petSuitIceSlide {
+  0% { transform: translate(0, 0) rotate(0); }
+  12% { transform: translate(-10px, 10px) rotate(-60deg); }
+  35% { transform: translate(-110px, 30px) rotate(-80deg); }
+  60% { transform: translate(100px, 30px) rotate(-80deg); }
+  78% { transform: translate(20px, 10px) rotate(-200deg); }
+  92% { transform: translate(0, 0) rotate(-350deg) scale(1.05); }
+  100% { transform: translate(0, 0) rotate(-360deg) scale(1); }
+}
 /* Power particles fly outward on their own vector instead of drifting up. */
 .pet-fx.is-burst {
   top: 42%;
