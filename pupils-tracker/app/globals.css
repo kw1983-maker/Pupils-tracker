@@ -1359,6 +1359,19 @@ body {
   72% { transform: translateX(0) scale(1.08); opacity: 1; }
   100% { transform: translateX(0) scale(1); opacity: 1; }
 }
+.pet-react-stage.is-power-moon-bounce .pet-sprite-motion {
+  animation: petSuitMoonBounce 1.6s linear;
+}
+/* Two big, slow low-gravity hops: floats at the top, squashes on landing. */
+@keyframes petSuitMoonBounce {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+  6% { transform: translateY(0) scale(1.08, 0.9); animation-timing-function: ease-out; }
+  28% { transform: translateY(-110px) rotate(-4deg) scale(1); animation-timing-function: ease-in; }
+  48% { transform: translateY(0) scale(1.1, 0.88); animation-timing-function: ease-out; }
+  70% { transform: translateY(-70px) rotate(4deg) scale(1); animation-timing-function: ease-in; }
+  88% { transform: translateY(0) scale(1.06, 0.94); animation-timing-function: ease-out; }
+  100% { transform: translateY(0) scale(1, 1); }
+}
 /* Power particles fly outward on their own vector instead of drifting up. */
 .pet-fx.is-burst {
   top: 42%;

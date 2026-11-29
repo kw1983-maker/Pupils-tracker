@@ -218,6 +218,22 @@ export const PET_POWERS: PetPower[] = [
     glyphs: ["💨", "⭐", "✨"],
     sfx: "a super fast ninja dash, quick swooshing whooshes left and right with a tiny shing, short, clean, no music",
   },
+  // ---- Cat super suit: Space Explorer Suit ----
+  {
+    id: "moon-bounce",
+    exclusive: "cat",
+    suit: true,
+    effect: "sparkle",
+    motion: "float",
+    tint: "rgba(196, 181, 253, 0.95)",
+    label: "Moon Bounce",
+    emoji: "🌙",
+    cost: 0,
+    blurb: "Jetpack on! Floats up in big, slow moon hops.",
+    shout: "Moon bounce!",
+    glyphs: ["🌙", "⭐", "✨"],
+    sfx: "a playful low-gravity moon bounce, soft springy boings with a gentle jetpack puff and twinkling stars, short, clean, no music",
+  },
 ];
 
 /** The powers a pupil can actually spend marks on — the shop's whole catalog. */
