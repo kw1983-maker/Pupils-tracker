@@ -66,6 +66,14 @@ export const PET_SUITS: Record<string, PetSuit> = {
     powerId: "ice-slide",
     suitUpLine: "Racer suit… ON! Goggles, scarf, ice skates! I'm Super Penguin!",
   },
+  rabbit: {
+    species: "rabbit",
+    name: "Garden Ranger Suit",
+    blurb: "A leaf-green ranger suit, a carrot badge, a leafy cape and gardening gloves.",
+    cost: 30,
+    powerId: "carrot-hop",
+    suitUpLine: "Ranger suit… ON! Leaf cape, carrot badge, hop hop! I'm Super Rabbit!",
+  },
 };
 
 export const suitFor = (species?: string): PetSuit | undefined =>
@@ -100,7 +108,7 @@ export function wearsSuit(args: {
 }
 
 // Bump when a suit picture or clip is replaced.
-export const PET_SUIT_VERSION = "6";
+export const PET_SUIT_VERSION = "7";
 
 export function suitSpriteSrc(species: string): string {
   return `/pets/suits/${species}.png?v=${PET_SUIT_VERSION}`;

@@ -266,6 +266,22 @@ export const PET_POWERS: PetPower[] = [
     glyphs: ["❄️", "💨", "✨"],
     sfx: "a fast penguin belly slide across ice, a smooth skating swoosh with crunchy ice spray and a sparkly twirl at the end, short, clean, no music",
   },
+  // ---- Rabbit super suit: Garden Ranger Suit ----
+  {
+    id: "carrot-hop",
+    exclusive: "rabbit",
+    suit: true,
+    effect: "rainbow",
+    motion: "spray",
+    tint: "rgba(190, 242, 100, 0.95)",
+    label: "Carrot Hop",
+    emoji: "🥕",
+    cost: 0,
+    blurb: "Leaf cape on! Three super-springy hops that pop flowers up.",
+    shout: "Carrot hop!",
+    glyphs: ["🥕", "🌼", "🍃"],
+    sfx: "three quick springy bunny hops, bouncy boing boing boing with a soft leafy rustle and a cheerful flower pop sparkle, short, clean, no music",
+  },
 ];
 
 /** The powers a pupil can actually spend marks on — the shop's whole catalog. */
