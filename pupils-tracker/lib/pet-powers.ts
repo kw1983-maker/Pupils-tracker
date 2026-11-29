@@ -282,6 +282,22 @@ export const PET_POWERS: PetPower[] = [
     glyphs: ["🥕", "🌼", "🍃"],
     sfx: "three quick springy bunny hops, bouncy boing boing boing with a soft leafy rustle and a cheerful flower pop sparkle, short, clean, no music",
   },
+  // ---- Dino super suit: Volcano Explorer Suit ----
+  {
+    id: "volcano-stomp",
+    exclusive: "dino",
+    suit: true,
+    effect: "fire",
+    motion: "rise",
+    tint: "rgba(251, 146, 60, 0.95)",
+    label: "Volcano Stomp",
+    emoji: "🌋",
+    cost: 0,
+    blurb: "Big boots on! Stomps so hard the ground rumbles and lava sparks fly.",
+    shout: "Volcano stomp!",
+    glyphs: ["🌋", "🔥", "🦖"],
+    sfx: "two heavy cartoon dinosaur stomps that shake the ground, a deep rumble and a fizzy volcano lava burst, short, clean, no music",
+  },
 ];
 
 /** The powers a pupil can actually spend marks on — the shop's whole catalog. */
