@@ -11,6 +11,7 @@ import {
   House,
   Maximize,
   Megaphone,
+  Minimize,
   Moon,
   Music,
   Pause,
@@ -1578,7 +1579,23 @@ function PetDetailModal({
  */
 function HouseTourVideo({ src, title }: { src: string; title: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // Full screen goes on this stage (video + buttons), not the bare video: the
+  // video has no native controls, so the buttons must come along.
+  const stageRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [full, setFull] = useState(false);
+
+  useEffect(() => {
+    const onChange = () =>
+      setFull(!!stageRef.current && document.fullscreenElement === stageRef.current);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
+  const toggleFull = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else void stageRef.current?.requestFullscreen?.();
+  };
 
   const toggle = () => {
     const v = ref.current;
@@ -1590,7 +1607,14 @@ function HouseTourVideo({ src, title }: { src: string; title: string }) {
   };
 
   return (
-    <div className="space-y-2">
+    <div
+      ref={stageRef}
+      className={
+        full
+          ? "flex h-full w-full flex-col items-center justify-center gap-3 bg-paper-900 p-4"
+          : "space-y-2"
+      }
+    >
       <video
         ref={ref}
         src={src}
@@ -1605,7 +1629,11 @@ function HouseTourVideo({ src, title }: { src: string; title: string }) {
         }}
         onPause={() => setPlaying(false)}
         onEnded={() => setPlaying(false)}
-        className="block w-full cursor-pointer rounded-card border border-paper-100 bg-paper-900"
+        className={
+          full
+            ? "block max-h-[calc(100vh-5rem)] min-h-0 w-auto max-w-full cursor-pointer"
+            : "block w-full cursor-pointer rounded-card border border-paper-100 bg-paper-900"
+        }
       />
       <div className="flex items-center justify-center gap-2">
         <Button type="button" size="sm" onClick={toggle}>
@@ -1615,11 +1643,11 @@ function HouseTourVideo({ src, title }: { src: string; title: string }) {
         <Button
           type="button"
           size="sm"
-          variant="secondary"
-          onClick={() => void ref.current?.requestFullscreen()}
+          variant={full ? "onDark" : "secondary"}
+          onClick={toggleFull}
         >
-          <Maximize className="h-3.5 w-3.5" />
-          Full screen
+          {full ? <Minimize className="h-3.5 w-3.5" /> : <Maximize className="h-3.5 w-3.5" />}
+          {full ? "Exit full screen" : "Full screen"}
         </Button>
       </div>
     </div>

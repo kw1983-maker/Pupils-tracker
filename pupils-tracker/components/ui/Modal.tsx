@@ -33,7 +33,7 @@ export function Modal({
   const titleId = useId();
 
   useDialog(cardRef, isOpen, onClose);
-  const portalTarget = useFullscreenPortalTarget();
+  const portalTarget = useFullscreenPortalTarget(cardRef);
 
   if (!isOpen || !portalTarget) return null;
 
@@ -110,7 +110,7 @@ export function Overlay({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   useDialog(ref, true, onEscape);
-  const portalTarget = useFullscreenPortalTarget();
+  const portalTarget = useFullscreenPortalTarget(ref);
   if (!portalTarget) return null;
 
   return createPortal(
