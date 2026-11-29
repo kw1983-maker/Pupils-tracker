@@ -1413,6 +1413,23 @@ body {
   92% { transform: translateY(0) scale(1.1, 0.9); animation-timing-function: ease-out; }
   100% { transform: translateY(0) scale(1, 1); }
 }
+.pet-react-stage.is-power-volcano-stomp .pet-sprite-motion {
+  animation: petSuitVolcanoStomp 1.3s linear;
+}
+/* Rears up, stomps down twice with a squash and a ground-shaking wobble. */
+@keyframes petSuitVolcanoStomp {
+  0% { transform: translate(0, 0) rotate(0) scale(1, 1); animation-timing-function: ease-out; }
+  18% { transform: translate(0, -40px) rotate(-8deg) scale(0.96, 1.06); animation-timing-function: ease-in; }
+  28% { transform: translate(0, 0) rotate(0) scale(1.14, 0.86); }
+  32% { transform: translate(-8px, 0) scale(1.1, 0.9); }
+  36% { transform: translate(8px, 0) scale(1.05, 0.95); animation-timing-function: ease-out; }
+  56% { transform: translate(0, -50px) rotate(8deg) scale(0.96, 1.06); animation-timing-function: ease-in; }
+  66% { transform: translate(0, 0) rotate(0) scale(1.16, 0.84); }
+  70% { transform: translate(-10px, 0) scale(1.1, 0.9); }
+  74% { transform: translate(10px, 0) scale(1.06, 0.94); }
+  80% { transform: translate(-5px, 0) scale(1.02, 0.98); }
+  100% { transform: translate(0, 0) scale(1, 1); }
+}
 /* Power particles fly outward on their own vector instead of drifting up. */
 .pet-fx.is-burst {
   top: 42%;
